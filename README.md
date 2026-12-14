@@ -40,7 +40,7 @@ The wrapper checks for R, installs any missing CRAN dependencies into the curren
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File .\scripts\run-analysis.ps1 `
-  -Input '.\data\your_trial.csv' `
+  -InputFile '.\data\your_trial.csv' `
   -Output '.\outputs\analysis'
 ```
 

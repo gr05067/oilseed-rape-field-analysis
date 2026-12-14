@@ -1,6 +1,7 @@
 param(
   [Parameter(Mandatory = $true)]
-  [string]$Input,
+  [Alias("Input")]
+  [string]$InputFile,
   [string]$Output = (Join-Path (Get-Location) "outputs\analysis"),
   [string]$Encoding = "UTF-8",
   [string]$Treatment = "treatment",
@@ -25,7 +26,7 @@ if (-not $rscript) {
   throw "Rscript was not found. Install R from https://cran.r-project.org/."
 }
 
-$inputPath = (Resolve-Path $Input).Path
+$inputPath = (Resolve-Path $InputFile).Path
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $analysisScript = Join-Path $repoRoot "skill\oilseed-rape-field-analysis\scripts\analyze_trial.R"
 $dependencyScript = Join-Path $repoRoot "skill\oilseed-rape-field-analysis\scripts\install_dependencies.R"
