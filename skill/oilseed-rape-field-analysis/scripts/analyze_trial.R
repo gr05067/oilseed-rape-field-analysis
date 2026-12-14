@@ -671,7 +671,7 @@ for (resp in responses) {
   )
 
   anova_result <- tryCatch(
-    as.data.frame(anova(fit, type = 3, ddf = "Satterthwaite")),
+    suppressWarnings(as.data.frame(anova(fit, type = 3, ddf = "Satterthwaite"))),
     error = function(e) NULL
   )
   if (!is.null(anova_result)) {
@@ -691,14 +691,17 @@ for (resp in responses) {
   } else {
     stats::as.formula("~ treatment_value")
   }
-  emm <- tryCatch(emmeans::emmeans(fit, emm_spec), error = function(e) e)
+  emm <- tryCatch(
+    suppressWarnings(emmeans::emmeans(fit, emm_spec)),
+    error = function(e) e
+  )
   if (!inherits(emm, "error")) {
     emm_df <- as.data.frame(summary(emm, infer = c(TRUE, TRUE)))
     emm_df$response <- resp
     emm_rows[[length(emm_rows) + 1L]] <- emm_df
 
     con <- tryCatch(
-      emmeans::contrast(emm, method = "pairwise", adjust = "tukey"),
+      suppressWarnings(emmeans::contrast(emm, method = "pairwise", adjust = "tukey")),
       error = function(e) e
     )
     if (!inherits(con, "error")) {
