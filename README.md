@@ -35,6 +35,17 @@ Packages come from the official CRAN repository:
 
 ## Run an analysis
 
+The wrapper checks for R, installs any missing CRAN dependencies into the current user's R library, and runs the pipeline:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\run-analysis.ps1 `
+  -Input '.\data\your_trial.csv' `
+  -Output '.\outputs\analysis'
+```
+
+The direct R command is:
+
 ```powershell
 & 'C:\Program Files\R\R-4.6.1\bin\x64\Rscript.exe' `
   .\skill\oilseed-rape-field-analysis\scripts\analyze_trial.R `
