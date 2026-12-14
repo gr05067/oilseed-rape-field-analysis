@@ -1,0 +1,8 @@
+.Rhistory
+.RData
+.Ruserdata
+.quarto/
+outputs/
+data/*.xlsx
+data/*.xls
+!data/.gitkeep

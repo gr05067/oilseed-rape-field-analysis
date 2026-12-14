@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oilseed Rape Field Analysis"
+  short_description: "Analyze rapeseed trial data reproducibly."
+  default_prompt: "Use $oilseed-rape-field-analysis to analyze my rapeseed field trial data and produce reproducible tables, figures, and conclusions."
