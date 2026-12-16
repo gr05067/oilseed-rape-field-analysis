@@ -1,0 +1,3 @@
+﻿model,response,status,mse,df_resid,note
+fixed_block_rcbd,seed_dry_yield,fitted,3103.7068814814807,22.0,main model
+random_intercept_mixed,seed_dry_yield,not_converged,,,sensitivity; few blocks

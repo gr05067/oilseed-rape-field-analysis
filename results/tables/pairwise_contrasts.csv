@@ -1,0 +1,4 @@
+﻿response,stage,contrast,estimate,estimate_scale,ci_low,ci_high,p_value,evidence,conclusion,status,singular,warnings
+seed_dry_yield,all,AC - CK,94.512222,difference,1.212646,187.811798,0.04671808432064095,supported_contrast,调整后对比可检出：AC - CK = 94.5122（原记录单位）,fitted,False,
+seed_dry_yield,all,AC - OT,-370.67,difference,-463.969576,-277.370424,3.6840244188596216e-09,supported_contrast,调整后对比可检出：AC - OT = -370.6700（原记录单位）,fitted,False,
+seed_dry_yield,all,CK - OT,-465.182222,difference,-558.481798,-371.882646,5.136280289974593e-11,supported_contrast,调整后对比可检出：CK - OT = -465.1822（原记录单位）,fitted,False,

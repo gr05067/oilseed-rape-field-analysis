@@ -1,0 +1,62 @@
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1f2733; --muted:#5b6773;
+  --line:#e4e8ed; --accent:#2b6cb0; --accent2:#2c7a7b;
+  --ck:#718096; --ac:#dd6b20; --ot:#2b6cb0;
+  --good:#2f855a; --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.65;font-size:15px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#1a365d,#2b6cb0 55%,#2c7a7b);color:#fff;padding:48px 0 34px}
+.hero .badge{display:inline-block;font-size:12px;letter-spacing:.5px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:30px;margin:16px 0 6px;font-weight:700}
+.hero .subtitle{margin:0;opacity:.92;font-size:15px}
+code{font-family:ui-monospace,Consolas,monospace;background:#eef2f7;color:#2d3748;
+  padding:1px 5px;border-radius:5px;font-size:.9em}
+.hero code{background:rgba(255,255,255,.15);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700}.kpi .l{font-size:12px;opacity:.85;margin-top:2px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+nav.toc a{color:var(--accent);text-decoration:none;font-size:13px;background:#fff;
+  border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+nav.toc a:hover{background:var(--accent);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow)}
+section h2{margin:0 0 14px;font-size:21px;color:#1a365d;
+  border-left:4px solid var(--accent);padding-left:12px}
+h3{margin:0 0 10px;font-size:16px;color:#2d3748}
+.cap{color:var(--muted);font-size:13px;margin:0 0 10px}
+.note{color:var(--muted);font-size:13.5px;background:#f8fafc;border-left:3px solid var(--accent2);
+  padding:10px 14px;border-radius:6px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:12px 0}
+.chips li{background:#edf2f7;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.flow .step{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flow .step .n{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-right:6px}
+.flow .step .t{font-size:14px;font-weight:600}
+.flow .step .d{font-size:12px;color:var(--muted);margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:8px}
+.card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .l{font-size:12px;color:var(--muted)}.card .v{font-size:19px;font-weight:700;color:#1a365d}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:#fff}
+.notes-list{margin:8px 0;padding-left:20px}.notes-list li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f1f5f9;color:#334155;font-weight:600}
+tbody tr:hover{background:#f8fafc}
+.sig{color:var(--good);font-weight:600}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.conclusion{background:linear-gradient(135deg,#f0fff4,#ebf8ff);border:1px solid #c6f6d5;
+  border-radius:12px;padding:18px 20px}
+.conclusion .big{font-size:17px;font-weight:600;color:#1a365d}
+footer{padding:24px 20px 40px;color:var(--muted);font-size:12px;text-align:center}
+svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hero h1{font-size:24px}section{padding:18px}}

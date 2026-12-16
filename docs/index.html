@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油菜膨润土处理籽粒产量试验分析 · AI4S</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">AI4S 工作流与数据分析项目</div>
+    <h1>膨润土施用方式对油菜籽粒产量的影响</h1>
+    <p class="subtitle">2023 年单点随机完全区组试验 · 由自建 SKILL <code>oilseed-rape-field-analysis</code> 驱动分析</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc">
+    <a href="#question">研究问题</a>
+    <a href="#workflow">工作流</a>
+    <a href="#design">设计与数据</a>
+    <a href="#results">结果</a>
+    <a href="#conclusion">结论</a>
+    <a href="#repro">复现</a>
+  </nav>
+
+  <section id="question">
+    <h2>研究问题与需求</h2>
+    <p>在油菜生产中，膨润土作为土壤改良剂的<b>施用方式</b>（一次性大量施入 vs 每年少量连续施入）是否影响籽粒产量？本研究基于 2023 年田间试验的籽粒干重产量数据，比较三种处理：</p>
+    <ul class="chips">
+      <li><b>CK</b> 空白对照</li>
+      <li><b>AC</b> 膨润土每年连续添加</li>
+      <li><b>OT</b> 膨润土一次性添加</li>
+    </ul>
+    <p class="note">核心估测量：各处理籽粒产量的差异（原记录单位），采用预先设定的随机完全区组设计混合/固定效应模型与 Tukey 多重比较校正。数据分析前不查看处理效应方向。</p>
+  </section>
+
+  <section id="workflow">
+    <h2>自建 SKILL 与工作流</h2>
+    <p>项目中构建了可复用的 Codex/WorkBuddy SKILL <code>oilseed-rape-field-analysis</code>，位于仓库 <code>skill/oilseed-rape-field-analysis/SKILL.md</code>。它把完整的分析流程固化为可重复调用的规范：</p>
+    <div class="flow" id="flow"></div>
+    <p class="note">本次严格遵循 SKILL 的操作规则：以小区为实验单元（不把样方/单株当作独立重复）、原始数据只读、单位与缺失设计事实显式声明而不臆断、结论必须含效应量与不确定度并区分证据等级。</p>
+  </section>
+
+  <section id="design">
+    <h2>试验设计与数据质量</h2>
+    <div class="cards" id="designCards"></div>
+    <div class="panel">
+      <h3>数据质量关卡（QC）</h3>
+      <div id="qc"></div>
+    </div>
+    <div class="panel">
+      <h3>单位与边界声明</h3>
+      <ul class="notes-list">
+        <li>原表单位记为「亩/kg」，量纲方向含糊，<b>未换算</b>为 kg/ha，结论以原记录单位表述。</li>
+        <li>区组由「每 3 行对应一个区组均值」的排布推断，若原始设计不同需据田间记录更正后重跑。</li>
+        <li>无 N/P/K 施肥量与缺素对照 → 肥料利用率指标（PFP/AE/RE/PE）<b>不可估计</b>，未计算。</li>
+        <li>仅单一时期、单一响应，无子样本层级，不涉及伪重复拆分。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>分析结果</h2>
+
+    <div class="panel">
+      <h3>处理分布（全部 27 个小区观测）</h3>
+      <p class="cap">每个点为一个独立小区；横线为估计边际均值。展示原始分布而非仅柱状图。</p>
+      <div id="distChart"></div>
+    </div>
+
+    <div class="panel">
+      <h3>估计边际均值（EMM）及 95% 置信区间</h3>
+      <p class="cap">固定区组效应 RCBD 模型，误差自由度为 22，Tukey 多重比较族系 α = 0.05。</p>
+      <div id="emmChart"></div>
+      <div id="emmTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3>方差分析（Type II）</h3>
+      <div id="anovaTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3>成对比较（Tukey 校正后）</h3>
+      <div id="contrastTable"></div>
+    </div>
+
+    <div class="panel">
+      <h3>模型诊断</h3>
+      <div id="diagTable"></div>
+      <p class="cap">残差近似正态、方差齐性未被拒绝，支持主模型解释；区组效应不显著。</p>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <h2>结论与证据边界</h2>
+    <div id="conclusionBox"></div>
+    <ul class="notes-list">
+      <li><b>方向：</b>一次性添加（OT）产量最高，每年连续添加（AC）次之，对照（CK）最低。</li>
+      <li><b>效应：</b>OT − CK = +465.18，OT − AC = +370.67，AC − CK = +94.51（原记录单位），三项均通过 Tukey 校正显著。</li>
+      <li><b>证据等级：</b>三项均为 confirmatory（预设对比 + 效应量 + 95% CI + 校正后 P），限于本单点单年试验。</li>
+      <li><b>不可外推：</b>不构成区域施肥/改良剂推荐；单位口径待确认后换算；不显著不等于等效。</li>
+    </ul>
+  </section>
+
+  <section id="repro">
+    <h2>可复现性</h2>
+    <ul class="notes-list">
+      <li>原始不可变数据：<code>data/bentonite_yield_2023_raw.csv</code></li>
+      <li>标准化分析输入：<code>data/bentonite_yield_2023_plot_level.csv</code></li>
+      <li>分析脚本：<code>scripts/analyze_bentonite.py</code>（Python/statsmodels 等价实现 SKILL 工作流）</li>
+      <li>完整输出：<code>results/</code>（cleaned / qc / tables / figures / diagnostics / report）</li>
+      <li>运行日志：<code>process/run-log.md</code></li>
+      <li>输入文件 SHA-256：<code id="hash"></code></li>
+    </ul>
+    <p class="note">本机未安装 R，故以 Python 等价实现 SKILL 规定的统计流程；方法、诊断与证据分级规则与 SKILL 保持一致。</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>AI4S 作业 · 工作流驱动的数据分析与可视化 · 数据由用户提供，分析由自建 SKILL 驱动</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
